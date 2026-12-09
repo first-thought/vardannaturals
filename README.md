@@ -57,6 +57,20 @@ To change an offer such as `Buy any 5 soaps for ₹699`:
 
 The cart applies full bundles repeatedly. For example, 5 matching products use the bundle price, 6 matching products use one bundle plus the normal price for the 6th item, and 10 matching products use two bundles.
 
+## Shipping Configuration
+
+Shipping is configured in `js/site-config.js`:
+
+```js
+shipping: {
+  enabled: true,
+  fee: 99,
+  freeShippingThreshold: 799
+}
+```
+
+Orders below the threshold are charged the configured fee. Orders at or above the threshold receive free shipping. The fee is included in the cart total, WhatsApp checkout message, and Google Sheets order record.
+
 ## Google Sheets Order Logging
 
 Checkout still opens WhatsApp, but it can also send the same order details to a Google Sheet.

@@ -30,7 +30,11 @@ const HEADERS = [
   'Customer Phone',
   'Regular Subtotal',
   'Bundle Savings',
-  'Bundle Offers'
+  'Bundle Offers',
+  'Customer First Name',
+  'Customer Last Name',
+  'Shipping Fee',
+  'Shipping Threshold'
 ];
 
 function doPost(e) {
@@ -62,6 +66,8 @@ function doGet(e) {
       total: 0,
       couponCode: '',
       customerPhone: '9999999999',
+      customerFirstName: 'Test',
+      customerLastName: 'Customer',
       address: {
         line1: 'Test address',
         line2: '',
@@ -146,7 +152,11 @@ function appendOrder_(sheet, payload) {
       payload.customerPhone || '',
       payload.regularSubtotal || payload.subtotal || 0,
       payload.bundleSavings || 0,
-      formatBundleOffers_(payload.bundleOffers)
+      formatBundleOffers_(payload.bundleOffers),
+      payload.customerFirstName || '',
+      payload.customerLastName || '',
+      payload.shippingFee || 0,
+      payload.shippingThreshold || 0
     ]);
 
     SpreadsheetApp.flush();

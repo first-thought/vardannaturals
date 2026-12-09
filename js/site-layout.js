@@ -28,6 +28,14 @@
           </div>
           <span>${site.brandName}</span>
         </div>
+        <div class="site-search" data-site-search>
+          <form class="site-search-form" role="search">
+            <label class="sr-only" for="site-product-search">Search products</label>
+            <input id="site-product-search" type="search" autocomplete="off" placeholder="Search products" aria-label="Search products">
+            <button type="submit" aria-label="Search products" title="Search products"><i class="fas fa-search" aria-hidden="true"></i></button>
+          </form>
+          <div class="site-search-results" role="listbox" aria-label="Product search results"></div>
+        </div>
         <ul class="nav-links">
           <li><a href="${localHref('index.html#home')}">Home</a></li>
           <li class="dropdown">
@@ -40,6 +48,53 @@
         </ul>
       </nav>
     `;
+
+    setupProductSearch(header.querySelector('[data-site-search]'));
+  }
+
+  function setupProductSearch(searchRoot) {
+    if (!searchRoot) return;
+
+    const form = searchRoot.querySelector('form');
+    const input = searchRoot.querySelector('input');
+    const results = searchRoot.querySelector('.site-search-results');
+    const prices = window.VardanPrices && window.VardanPrices.PRODUCT_PRICES;
+    if (!form || !input || !results || !prices) return;
+    results.hidden = true;
+
+    const catalog = Object.keys(prices)
+      .map(name => ({ name, href: localHref(site.productCategoryMap[name] || 'products.html') }))
+      .sort((a, b) => a.name.localeCompare(b.name));
+
+    function findMatches(term) {
+      const normalizedTerm = term.trim().toLowerCase();
+      if (!normalizedTerm) return [];
+      return catalog.filter(product => product.name.toLowerCase().includes(normalizedTerm)).slice(0, 6);
+    }
+
+    function renderResults(matches, term) {
+      if (!term.trim()) {
+        results.innerHTML = '';
+        results.hidden = true;
+        return;
+      }
+
+      results.innerHTML = matches.length
+        ? matches.map(product => `<a href="${product.href}" role="option"><i class="fas fa-leaf" aria-hidden="true"></i><span>${product.name}</span></a>`).join('')
+        : '<p class="site-search-empty">No products found</p>';
+      results.hidden = false;
+    }
+
+    input.addEventListener('input', () => renderResults(findMatches(input.value), input.value));
+    form.addEventListener('submit', event => {
+      event.preventDefault();
+      const match = findMatches(input.value)[0];
+      if (match) window.location.href = match.href;
+      else renderResults([], input.value);
+    });
+    document.addEventListener('click', event => {
+      if (!searchRoot.contains(event.target)) results.hidden = true;
+    });
   }
 
   function renderFooter() {
@@ -49,6 +104,13 @@
       <p>© 2025 First Thought Technology. All rights reserved.</p>
       <p style="margin-top: 0.8rem; font-style: italic; opacity: 0.9;">Made with ❤️</p>
     `;
+  }
+
+  function renderConfiguredReviewLinks() {
+    if (!site.googleReviewLink) return;
+    document.querySelectorAll('[data-google-review-link]').forEach(link => {
+      link.href = site.googleReviewLink;
+    });
   }
 
   function renderCategoryGrid() {
@@ -104,5 +166,6 @@
     renderHeader();
     renderFooter();
     renderCategoryGrid();
+    renderConfiguredReviewLinks();
   });
 })();

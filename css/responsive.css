@@ -29,6 +29,12 @@
     padding: 0 1rem;
   }
 
+  .site-search {
+    margin-left: 0.5rem;
+    margin-right: 0;
+    width: min(220px, 48vw);
+  }
+
   .logo {
     font-size: 1.1rem;
     letter-spacing: 1px;
@@ -207,6 +213,24 @@
     margin-bottom: 2.5rem;
   }
 
+  .heritage-layout,
+  .contact-layout {
+    grid-template-columns: 1fr;
+    margin-top: 2.5rem;
+  }
+
+  .heritage-layout {
+    gap: 2rem;
+    margin-bottom: 3rem;
+  }
+
+  .heritage-principles {
+    border-left: 0;
+    border-top: 1px solid var(--color-border);
+    padding-left: 0;
+    padding-top: 2rem;
+  }
+
   .certifications {
     gap: 1.5rem;
     grid-template-columns: 1fr 1fr;
@@ -240,6 +264,21 @@
   .contact-info {
     flex-direction: column;
     gap: 1.5rem;
+  }
+
+  .contact-info {
+    grid-template-columns: 1fr;
+  }
+
+  .experience-section {
+    gap: 2rem;
+    grid-template-columns: 1fr;
+    margin-top: 3rem;
+    padding-top: 3rem;
+  }
+
+  .experience-copy h3 {
+    font-size: 2rem;
   }
 
   .contact-item {

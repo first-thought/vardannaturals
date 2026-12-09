@@ -6,9 +6,9 @@
 
 const CONFIG = {
   whatsappNumber: '918077775729',
-  whatsappNumber2: '916396021214',
+  whatsappNumber2: '918279823226',
   instagramHandle: '@vardannaturals',
-  googleReviewLink: 'YOUR_GOOGLE_REVIEW_LINK', // Update this
+  googleReviewLink: 'https://g.page/r/CQTfhKiy3_qdEAE/review',
   companyName: 'Vardan Naturals',
   companyTagline: 'from nature, with care'
 };
