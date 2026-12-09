@@ -777,8 +777,10 @@ async function checkoutWhatsApp() {
   const phoneNumber = getSiteConfig().whatsappNumber || WHATSAPP_NUMBER;
 
   let message = `🛒 *New Order from Vardan Naturals Website*\n\n`;
-  message += `Customer Phone: ${customerPhone}\n\n`;
-  message += `Delivery Address:\n${address}\n\n`;
+  message += `*Customer Details*\n`;
+  message += `Name: ${firstName} ${lastName}\n`;
+  message += `Phone: ${customerPhone}\n`;
+  message += `Address:\n${address}\n\n`;
 
   cart.forEach((item, index) => {
     const numericPrice = getCartItemUnitPrice(item);
@@ -834,7 +836,6 @@ async function checkoutWhatsApp() {
 
   message += `───────────────\n`;
   message += `Order ID: *${orderId}*\n`;
-  message += `Customer: ${firstName} ${lastName}\n`;
   message += `Subtotal: ₹${pricingSummary.regularSubtotal.toFixed(0)}\n`;
   if (pricingSummary.appliedBundles.length > 0) {
     pricingSummary.appliedBundles.forEach(bundle => {

@@ -342,6 +342,13 @@ const COUPONS = {
     expiry: '2026-10-21',
     active: true,
     description: '10% off on your order for Navratri'
+  },
+  VNFF10: {
+    type: 'percent',
+    value: 10,
+    expiry: '2029-12-31',
+    active: true,
+    description: '10% off for friends and family'
   }
 };
 
