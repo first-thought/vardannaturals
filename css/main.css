@@ -760,6 +760,79 @@ nav {
   text-align: left;
 }
 
+.faq-section {
+  background: var(--color-surface);
+  border-top: 1px solid var(--color-border);
+  padding: 80px 2rem;
+}
+
+.faq-heading {
+  margin: 0 auto 2.5rem;
+  max-width: 760px;
+  text-align: center;
+}
+
+.faq-heading h2 {
+  color: var(--color-brand);
+  font-size: 2.3rem;
+  font-weight: 300;
+  letter-spacing: 2px;
+  margin-bottom: 0.8rem;
+}
+
+.faq-heading > p:last-child {
+  color: var(--color-text-muted);
+  font-size: 1.05rem;
+}
+
+.faq-list {
+  margin: 0 auto;
+  max-width: 900px;
+}
+
+.faq-list details {
+  border-bottom: 1px solid var(--color-border);
+  padding: 1.1rem 0;
+}
+
+.faq-list details:first-child {
+  border-top: 1px solid var(--color-border);
+}
+
+.faq-list summary {
+  color: var(--color-brand);
+  cursor: pointer;
+  font-size: 1.05rem;
+  font-weight: 600;
+  list-style: none;
+  padding-right: 2rem;
+  position: relative;
+}
+
+.faq-list summary::-webkit-details-marker {
+  display: none;
+}
+
+.faq-list summary::after {
+  content: '+';
+  font-size: 1.4rem;
+  font-weight: 300;
+  position: absolute;
+  right: 0;
+  top: -0.2rem;
+}
+
+.faq-list details[open] summary::after {
+  content: '−';
+}
+
+.faq-list details p {
+  color: var(--color-text-muted);
+  font-size: 0.95rem;
+  line-height: 1.8;
+  margin: 0.8rem 2rem 0 0;
+}
+
 .experience-eyebrow {
   color: var(--color-brand-soft);
   font-size: 0.78rem;

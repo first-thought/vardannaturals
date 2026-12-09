@@ -589,6 +589,7 @@ function renderCartPage() {
   const bundleDiscountRow = document.getElementById('bundleDiscountRow');
   const totalEl = document.getElementById('totalAmount') || document.getElementById('cartTotal') || document.getElementById('cartTotalAmount');
   const shippingEl = document.getElementById('shippingAmount');
+  const shippingNoteEl = document.getElementById('shippingThresholdNote');
 
   if (!container) return;
 
@@ -609,6 +610,7 @@ function renderCartPage() {
     if (bundleDiscountRow) bundleDiscountRow.style.display = 'none';
     if (totalEl) totalEl.textContent = '₹0';
     if (shippingEl) shippingEl.textContent = '₹0';
+    if (shippingNoteEl) shippingNoteEl.textContent = '';
     // disable checkout button if present
     const checkoutBtn = document.getElementById('checkoutBtn');
     if (checkoutBtn) checkoutBtn.disabled = true;
@@ -651,6 +653,7 @@ function renderCartPage() {
   const { discount, total } = applyCouponToSubtotal(subtotal);
   const shipping = calculateShipping(total);
   const finalTotal = total + shipping.fee;
+  const shippingConfig = getShippingConfig();
 
   if (subtotalEl) subtotalEl.textContent = `₹${pricingSummary.regularSubtotal.toFixed(0)}`;
   if (bundleDiscountEl) bundleDiscountEl.textContent = formatAdjustmentText(pricingSummary.bundleSavings);
@@ -659,6 +662,16 @@ function renderCartPage() {
     bundleDiscountRow.title = pricingSummary.appliedBundles.map(bundle => bundle.label).join(', ');
   }
   if (shippingEl) shippingEl.textContent = formatShippingText(shipping);
+  if (shippingNoteEl) {
+    if (!shippingConfig.enabled || shippingConfig.freeShippingThreshold <= 0) {
+      shippingNoteEl.textContent = '';
+    } else if (shipping.free) {
+      shippingNoteEl.textContent = `Free delivery on orders of ₹${shipping.threshold} or more`;
+    } else {
+      const remaining = Math.max(0, shipping.threshold - total);
+      shippingNoteEl.textContent = `Add ₹${remaining} more for free delivery`;
+    }
+  }
   if (totalEl) totalEl.textContent = `₹${finalTotal.toFixed(0)}`;
 
   const discountEl = document.getElementById('discountAmount');

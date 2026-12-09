@@ -26,8 +26,8 @@ const PRODUCT_PRICES = {
   "250ml": 299
 },
 
-"Body Butter": {
-  "default": 0
+"Butter Bloom": {
+  "60g": 499
 },
 
   // ========================================
@@ -159,11 +159,11 @@ const PRODUCT_PRICES = {
     "Aloe Vera Gel": {
       "50g": 249
     },
-    "Face Serum": {
-      "default": 0
+    "Suvarna Glow": {
+      "35ml": 799
     },
-    "Face Scrub": {
-      "default": 0
+    "Citrus Blast Face Wash": {
+      "100ml": 499
     },
 
     // ========================================
@@ -209,10 +209,7 @@ const PRODUCT_PRICES = {
       "15g": 249
     },
     "Chocolate Lip Balm": {
-      "default": 0
-    },
-    "Foot Butter": {
-      "default": 0
+      "15g": 249
     },
     "Citrus Bliss Wardrobe Sachet": {
       "100g": 349

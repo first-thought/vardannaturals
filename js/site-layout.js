@@ -161,8 +161,96 @@
     });
   }
 
+  function injectSeoStructuredData() {
+    const pageUrl = window.location.href.split('#')[0];
+    const currentTitle = document.querySelector('h1')?.textContent.trim()
+      || document.title.split(' - ')[0].trim();
+    const isHomePage = !isNested && /(?:^|\/)index\.html$/.test(window.location.pathname) || window.location.pathname.endsWith('/');
+
+    const breadcrumbs = [
+      { name: 'Home', item: new URL(localHref('index.html'), document.baseURI).href }
+    ];
+    if (!isHomePage) {
+      breadcrumbs.push({ name: currentTitle, item: pageUrl });
+    }
+
+    const breadcrumbSchema = {
+      '@context': 'https://schema.org',
+      '@type': 'BreadcrumbList',
+      itemListElement: breadcrumbs.map((crumb, index) => ({
+        '@type': 'ListItem',
+        position: index + 1,
+        name: crumb.name,
+        item: crumb.item
+      }))
+    };
+
+    const productButtons = Array.from(document.querySelectorAll('.add-to-cart-btn[data-name]'));
+    const products = [];
+    const seenNames = new Set();
+
+    productButtons.forEach(button => {
+      const name = (button.dataset.name || '').trim();
+      if (!name || seenNames.has(name)) return;
+      seenNames.add(name);
+
+      const item = button.closest('.product-item');
+      const image = button.dataset.image || item?.querySelector('img')?.getAttribute('src');
+      const description = item?.querySelector('.product-description')?.textContent.trim();
+      const variant = button.dataset.variant || 'default';
+      const price = window.VardanPrices?.getPrice?.(name, variant);
+      const productSlug = slugify(name);
+      if (item && !item.id) item.id = productSlug;
+      const product = {
+        '@type': 'Product',
+        name,
+        brand: { '@type': 'Brand', name: site.brandName },
+        url: `${pageUrl}#${productSlug}`
+      };
+
+      if (description) product.description = description;
+      if (image) product.image = new URL(image, document.baseURI).href;
+      if (Number(price) > 0) {
+        product.offers = {
+          '@type': 'Offer',
+          priceCurrency: 'INR',
+          price: Number(price).toFixed(0),
+          availability: 'https://schema.org/InStock',
+          url: product.url
+        };
+      }
+      products.push(product);
+    });
+
+    const schemas = [breadcrumbSchema];
+    if (products.length > 0) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'ItemList',
+        name: currentTitle,
+        itemListElement: products.map((product, index) => ({
+          '@type': 'ListItem',
+          position: index + 1,
+          item: product
+        }))
+      });
+    }
+
+    schemas.forEach(schema => {
+      const script = document.createElement('script');
+      script.type = 'application/ld+json';
+      script.textContent = JSON.stringify(schema);
+      document.head.appendChild(script);
+    });
+  }
+
+  function slugify(value) {
+    return value.toLowerCase().replace(/[^a-z0-9]+/g, '-').replace(/^-|-$/g, '');
+  }
+
   document.addEventListener('DOMContentLoaded', () => {
     injectAppMetadata();
+    injectSeoStructuredData();
     renderHeader();
     renderFooter();
     renderCategoryGrid();

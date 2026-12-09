@@ -281,6 +281,14 @@
     font-size: 2rem;
   }
 
+  .faq-section {
+    padding: 60px 1.5rem;
+  }
+
+  .faq-heading h2 {
+    font-size: 2rem;
+  }
+
   .contact-item {
     font-size: 0.95rem;
   }
