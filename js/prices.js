@@ -324,7 +324,7 @@ const COUPONS = {
     value: 15,
     expiry: '2026-07-07',
     start: '2026-06-06',
-    active: true,
+    active: false,
     description: '15% off on your order'
   },
   SUPERWOMAN15: {
@@ -332,7 +332,7 @@ const COUPONS = {
     value: 15,
     start: '2026-04-01',
     expiry: '2026-12-31',
-    active: true,
+    active: false,
     description: '15% off on your order on account of International Women\'s Day'
   },
   SHUBH10: {
@@ -340,7 +340,7 @@ const COUPONS = {
     value: 10,
     start: '2026-10-11',
     expiry: '2026-10-21',
-    active: true,
+    active: false,
     description: '10% off on your order for Navratri'
   },
   VNFF10: {
