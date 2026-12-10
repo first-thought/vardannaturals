@@ -3,7 +3,7 @@
   const site = window.VARDAN_SITE;
   if (!site) return;
 
-  const isNested = window.location.pathname.includes('/products/');
+  const isNested = window.location.pathname.includes('/products/') || window.location.pathname.includes('/guides/');
   const prefix = isNested ? '../' : '';
 
   function localHref(href) {
@@ -34,7 +34,7 @@
             <input id="site-product-search" type="search" autocomplete="off" placeholder="Search products" aria-label="Search products">
             <button type="submit" aria-label="Search products" title="Search products"><i class="fas fa-search" aria-hidden="true"></i></button>
           </form>
-          <div class="site-search-results" role="listbox" aria-label="Product search results"></div>
+          <div class="site-search-results" role="listbox" aria-label="Product search results" hidden></div>
         </div>
         <ul class="nav-links">
           <li><a href="${localHref('index.html#home')}">Home</a></li>
@@ -43,6 +43,7 @@
             <div class="dropdown-content">${categoryLinks}</div>
           </li>
           <li><a href="${localHref('index.html#about')}">About</a></li>
+          <li><a href="${localHref(site.guideHref || 'guides.html')}">Guides</a></li>
           <li><a href="${localHref('index.html#contact')}">Contact</a></li>
           <li><a href="${localHref('cart.html')}" class="cart-link-nav">🛒 Cart (<span id="navCartCount">0</span>)</a></li>
         </ul>
@@ -58,9 +59,9 @@
     const form = searchRoot.querySelector('form');
     const input = searchRoot.querySelector('input');
     const results = searchRoot.querySelector('.site-search-results');
+    if (results) results.hidden = true;
     const prices = window.VardanPrices && window.VardanPrices.PRODUCT_PRICES;
     if (!form || !input || !results || !prices) return;
-    results.hidden = true;
 
     const catalog = Object.keys(prices)
       .map(name => ({
@@ -128,6 +129,7 @@
     const footer = document.querySelector('footer');
     if (!footer) return;
     footer.innerHTML = `
+      <p><a href="${localHref(site.guideHref || 'guides.html')}">Wellness Guides</a></p>
       <p>© 2025 First Thought Technology. All rights reserved.</p>
       <p style="margin-top: 0.8rem; font-style: italic; opacity: 0.9;">Made with ❤️</p>
     `;
@@ -250,6 +252,40 @@
     });
 
     const schemas = [breadcrumbSchema];
+    const siteUrl = (site.siteUrl || pageUrl).replace(/\/$/, '');
+
+    if (!isHomePage) {
+      schemas.push({
+        '@context': 'https://schema.org',
+        '@type': 'Organization',
+        '@id': `${siteUrl}/#vardan-naturals`,
+        name: site.brandName,
+        url: `${siteUrl}/`,
+        logo: `${siteUrl}/images/vardan-naturals-logo.png`,
+        email: site.contactEmail,
+        sameAs: [site.instagramUrl, site.googleReviewLink].filter(Boolean)
+      });
+    }
+
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebSite',
+      '@id': `${siteUrl}/#website`,
+      url: `${siteUrl}/`,
+      name: site.brandName,
+      publisher: { '@id': `${siteUrl}/#vardan-naturals` }
+    });
+
+    schemas.push({
+      '@context': 'https://schema.org',
+      '@type': 'WebPage',
+      '@id': `${pageUrl}#webpage`,
+      url: pageUrl,
+      name: currentTitle,
+      isPartOf: { '@id': `${siteUrl}/#website` },
+      about: { '@id': `${siteUrl}/#vardan-naturals` }
+    });
+
     if (products.length > 0) {
       schemas.push({
         '@context': 'https://schema.org',
