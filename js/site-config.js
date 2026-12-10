@@ -2,6 +2,10 @@
 window.VARDAN_SITE = {
   brandName: 'Vardan Naturals',
   tagline: 'from nature, with care',
+  siteUrl: 'https://vardannaturals.in',
+  instagramUrl: 'https://instagram.com/vardannaturals',
+  contactEmail: 'vardannaturals@gmail.com',
+  guideHref: 'guides.html',
   whatsappNumber: '918279823226',
   shipping: {
     enabled: true,
