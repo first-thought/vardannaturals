@@ -100,19 +100,6 @@ const PRODUCT_PRICES = {
     },
 
     // ========================================
-    // BODY & HAND WASH
-    // ========================================
-    "Body Wash": {
-      "default": 0
-    },
-    "Hand Wash Variant 1": {
-      "default": 0
-    },
-    "Hand Wash Variant 2": {
-      "default": 0
-    },
-
-    // ========================================
     // BODY WELLNESS OILS
     // ========================================
     "Mahanarayana Tailam": {
@@ -233,7 +220,7 @@ const PRODUCT_PRICES = {
     "Sudhiram Prema": {
       "default": 499
     },
-    "Sudhiram Vani": {
+    "Sudhiram Vaani": {
       "default": 499
     },
     "Sudhiram Dhrishti": {
@@ -242,14 +229,8 @@ const PRODUCT_PRICES = {
     "Sudhiram Shanti": {
       "default": 499
     },
-    "Solid Perfume Variant 1": {
-      "default": 0
-    },
-    "Solid Perfume Variant 2": {
-      "default": 0
-    },
     "Complete 7 Chakra Roll-On Set": {
-      "default": 0
+      "default": 3493
     },
 
     // ========================================

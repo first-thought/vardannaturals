@@ -63,13 +63,40 @@
     results.hidden = true;
 
     const catalog = Object.keys(prices)
-      .map(name => ({ name, href: localHref(site.productCategoryMap[name] || 'products.html') }))
-      .sort((a, b) => a.name.localeCompare(b.name));
+      .map(name => ({
+        name,
+        aliases: site.productSearchAliases?.[name] || [],
+        href: localHref(site.productCategoryMap[name] || 'products.html'),
+        type: 'Product'
+      }))
+      .concat((site.categorySearchAliases || []).map(category => ({
+        name: category.label,
+        aliases: category.terms || [],
+        href: localHref(category.href),
+        type: 'Category'
+      })));
+
+    function normalizeSearchText(value) {
+      return String(value || '').toLowerCase().replace(/[-–—]/g, ' ').replace(/[^a-z0-9 ]/g, ' ').replace(/\s+/g, ' ').trim();
+    }
+
+    function matchesSearch(product, normalizedTerm) {
+      const searchableText = normalizeSearchText([product.name, ...product.aliases].join(' '));
+      const tokens = normalizedTerm.split(' ').filter(Boolean);
+      return tokens.length > 0 && tokens.every(token => searchableText.includes(token));
+    }
 
     function findMatches(term) {
-      const normalizedTerm = term.trim().toLowerCase();
+      const normalizedTerm = normalizeSearchText(term);
       if (!normalizedTerm) return [];
-      return catalog.filter(product => product.name.toLowerCase().includes(normalizedTerm)).slice(0, 6);
+      return catalog
+        .filter(product => matchesSearch(product, normalizedTerm))
+        .sort((a, b) => {
+          const aExact = normalizeSearchText(a.name).includes(normalizedTerm) ? 0 : 1;
+          const bExact = normalizeSearchText(b.name).includes(normalizedTerm) ? 0 : 1;
+          return aExact - bExact || a.type.localeCompare(b.type) || a.name.localeCompare(b.name);
+        })
+        .slice(0, 8);
     }
 
     function renderResults(matches, term) {
@@ -80,7 +107,7 @@
       }
 
       results.innerHTML = matches.length
-        ? matches.map(product => `<a href="${product.href}" role="option"><i class="fas fa-leaf" aria-hidden="true"></i><span>${product.name}</span></a>`).join('')
+        ? matches.map(product => `<a href="${product.href}" role="option"><i class="fas fa-leaf" aria-hidden="true"></i><span>${product.name}<small>${product.type}</small></span></a>`).join('')
         : '<p class="site-search-empty">No products found</p>';
       results.hidden = false;
     }

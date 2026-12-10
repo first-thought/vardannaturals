@@ -2,7 +2,7 @@
 window.VARDAN_SITE = {
   brandName: 'Vardan Naturals',
   tagline: 'from nature, with care',
-  whatsappNumber: '918077775729',
+  whatsappNumber: '918279823226',
   shipping: {
     enabled: true,
     fee: 99,
@@ -106,12 +106,9 @@ window.VARDAN_SITE = {
   // Keep product discovery in one place so a new product only needs one category mapping.
   productCategoryMap: {
     'Oudh Kesar Elixir': 'products/body-hand-wash.html',
-    'Body Wash': 'products/body-hand-wash.html',
-    'Body Butter': 'products/body-hand-wash.html',
     'Lemon Zest': 'products/body-hand-wash.html',
     'Lavender Bloom': 'products/body-hand-wash.html',
-    'Hand Wash Variant 1': 'products/body-hand-wash.html',
-    'Hand Wash Variant 2': 'products/body-hand-wash.html',
+    'Butter Bloom': 'products/body-hand-wash.html',
     'The Deep Relief Ritual': 'products/combos.html',
     'The Radiance Ritual': 'products/combos.html',
     'The Abhyanga Ritual Box': 'products/combos.html',
@@ -135,11 +132,13 @@ window.VARDAN_SITE = {
     'Anti-Dandruff Hair Oil': 'products/hair-care.html',
     'Kumkumadi Tailam': 'products/skin-care.html',
     'Cocoa Butter Moisturiser': 'products/skin-care.html',
+    'Suvarna Glow': 'products/skin-care.html',
     'Face Serum': 'products/skin-care.html',
     'Face Scrub': 'products/skin-care.html',
     'Rosemary Hydrosol': 'products/skin-care.html',
     'Triphala Charcoal Face Wash': 'products/skin-care.html',
     'Aloe Vera-Neem-Tea Tree Face Wash': 'products/skin-care.html',
+    'Citrus Blast Face Wash': 'products/skin-care.html',
     'Aloe Vera Gel': 'products/skin-care.html',
     'Belly Bliss Roll-On': 'products/wellness.html',
     'Tranquil Roll-On': 'products/wellness.html',
@@ -168,5 +167,37 @@ window.VARDAN_SITE = {
     'Pain Relief Ayurvedic Massage Potli': 'products/tools.html',
     'Kansa Wand': 'products/tools.html',
     'Double Sided Kansa Wand': 'products/tools.html'
-  }
+  },
+  productSearchAliases: {
+    'Butter Bloom': ['body butter', 'body moisturiser', 'body moisturizer', 'dry skin body care'],
+    'Oudh Kesar Elixir': ['body wash', 'ayurvedic body wash', 'natural body cleanser'],
+    'Lemon Zest': ['hand wash', 'lemon hand wash'],
+    'Lavender Bloom': ['hand wash', 'lavender hand wash'],
+    'Cocoa Butter Moisturiser': ['face moisturiser', 'face moisturizer', 'skin moisturizer', 'skin moisturiser'],
+    'Suvarna Glow': ['face serum', 'facial serum', 'glow serum', 'serum for face'],
+    'Citrus Blast Face Wash': ['face wash', 'facial cleanser', 'face cleanser', 'natural face cleanser'],
+    'Triphala Charcoal Face Wash': ['charcoal face wash', 'charcoal cleanser'],
+    'Aloe Vera-Neem-Tea Tree Face Wash': ['neem face wash', 'tea tree face wash', 'herbal face wash'],
+    'Face Scrub': ['facial scrub', 'face exfoliator', 'skin scrub'],
+    'Rose Lip Balm': ['lip balm', 'natural lip balm'],
+    'Chocolate Lip Balm': ['chocolate lip balm', 'lip balm'],
+    'Foot Butter': ['foot cream', 'foot moisturiser', 'foot moisturizer', 'dry feet care'],
+    'Sudhiram Moola': ['root chakra', 'chakra roll on', 'chakra roll-on'],
+    'Complete 7 Chakra Roll-On Set': ['seven chakra set', '7 chakra set', 'chakra gift set'],
+    'Solid Perfume Variant 1': ['solid perfume', 'pocket perfume'],
+    'Solid Perfume Variant 2': ['solid perfume', 'pocket perfume']
+  },
+  categorySearchAliases: [
+    { label: 'Bath & Body Rituals', href: 'products/body-hand-wash.html', terms: ['bath', 'body care', 'body butter', 'body wash', 'hand wash'] },
+    { label: 'Face & Skin Care', href: 'products/skin-care.html', terms: ['face', 'facial', 'skin care', 'skincare', 'serum', 'scrub', 'cleanser', 'moisturizer', 'moisturiser'] },
+    { label: 'Artisan Soaps', href: 'products/soaps.html', terms: ['soap', 'soaps', 'natural soap', 'handmade soap'] },
+    { label: 'Body Wellness Oils', href: 'products/body-wellness-oils.html', terms: ['massage oil', 'body oil', 'ayurvedic oil', 'joint pain oil'] },
+    { label: 'Hair Care Excellence', href: 'products/hair-care.html', terms: ['hair', 'hair oil', 'hair fall', 'dandruff', 'scalp'] },
+    { label: 'Everyday Wellness Care', href: 'products/wellness.html', terms: ['balm', 'lip balm', 'foot care', 'foot butter', 'roll on', 'roll-on', 'sachet'] },
+    { label: 'Sudhiram Collection', href: 'products/sudhiram.html', terms: ['chakra', 'chakra roll on', 'solid perfume', 'perfume'] },
+    { label: 'Curated Combos', href: 'products/combos.html', terms: ['combo', 'combos', 'gift set', 'gift', 'bundle'] },
+    { label: 'Bath Salts', href: 'products/bath-salts.html', terms: ['bath salt', 'epsom salt', 'himalayan salt'] },
+    { label: 'Herbal Tea Collection', href: 'products/herbal-tea.html', terms: ['tea', 'herbal tea', 'chamomile', 'hibiscus', 'lemongrass'] },
+    { label: 'Wellness Tools', href: 'products/tools.html', terms: ['kansa', 'massage tool', 'massage potli', 'wellness tool'] }
+  ]
 };

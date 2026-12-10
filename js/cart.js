@@ -14,7 +14,7 @@
   // Configuration
   // ===============================
 const STORAGE_KEY = 'vardanCart'; // keep old key for compatibility
-const WHATSAPP_NUMBER = '918077775729'; // change if needed
+const WHATSAPP_NUMBER = '918279823226'; // change if needed
 
 // ===============================
 // Internal state
