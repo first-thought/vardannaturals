@@ -66,7 +66,7 @@
             </div>
           </div>
 
-          <div class="summary-row">
+          <div class="summary-row subtotal-row">
             <span>Subtotal:</span>
             <span id="subtotal">₹0</span>
           </div>
@@ -76,12 +76,37 @@
             <span id="bundleDiscountAmount">₹0</span>
           </div>
 
-          <div class="summary-row">
+          <div class="summary-row discount-row">
             <span>Discount:</span>
             <span id="discountAmount">₹0</span>
           </div>
 
-          <div class="summary-row address-row">
+          <div class="summary-row shipping-row">
+            <span>Shipping:</span>
+            <span id="shippingAmount" class="shipping-note">₹0</span>
+          </div>
+          <p id="shippingThresholdNote" class="shipping-threshold-note" aria-live="polite"></p>
+
+          <div class="summary-divider"></div>
+
+          <div class="summary-row total">
+            <span>Total:</span>
+            <span id="totalAmount">₹0</span>
+          </div>
+
+          <div class="checkout-details-heading">Customer &amp; delivery details</div>
+
+          <div class="summary-row address-row checkout-detail-row">
+            <span>Name:</span>
+            <div class="address-form-wrapper">
+              <div class="address-form-grid">
+                <input type="text" id="firstNameInput" placeholder="First name" autocomplete="given-name" required />
+                <input type="text" id="lastNameInput" placeholder="Last name" autocomplete="family-name" required />
+              </div>
+            </div>
+          </div>
+
+          <div class="summary-row address-row checkout-detail-row">
             <span>Phone:</span>
             <div class="address-form-wrapper">
               <div class="address-form-grid">
@@ -90,7 +115,7 @@
             </div>
           </div>
 
-          <div class="summary-row address-row">
+          <div class="summary-row address-row checkout-detail-row">
             <span>Address:</span>
             <div class="address-form-wrapper">
               <div class="address-form-grid">
@@ -138,19 +163,6 @@
                 </select>
               </div>
             </div>
-            </div>
-          </div>
-
-          <div class="summary-row">
-            <span>Shipping:</span>
-            <span class="shipping-note">Calculated at checkout</span>
-          </div>
-
-          <div class="summary-divider"></div>
-
-          <div class="summary-row total">
-            <span>Total:</span>
-            <span id="totalAmount">₹0</span>
           </div>
 
           <button class="checkout-btn" id="checkoutBtn" onclick="checkoutWhatsApp()">

@@ -14,7 +14,7 @@
   // Configuration
   // ===============================
 const STORAGE_KEY = 'vardanCart'; // keep old key for compatibility
-const WHATSAPP_NUMBER = '918077775729'; // change if needed
+const WHATSAPP_NUMBER = '918279823226'; // change if needed
 
 // ===============================
 // Internal state
@@ -110,6 +110,36 @@ function normalizeUnitAddedAt(item, quantity) {
 
 function getSiteConfig() {
   return window.VARDAN_SITE || {};
+}
+
+function getShippingConfig() {
+  const configured = getSiteConfig().shipping || {};
+  const fee = Number(configured.fee);
+  const freeShippingThreshold = Number(configured.freeShippingThreshold);
+
+  return {
+    enabled: configured.enabled !== false,
+    fee: Number.isFinite(fee) && fee >= 0 ? Math.round(fee) : 0,
+    freeShippingThreshold: Number.isFinite(freeShippingThreshold) && freeShippingThreshold >= 0
+      ? Math.round(freeShippingThreshold)
+      : 0
+  };
+}
+
+function calculateShipping(subtotal) {
+  const config = getShippingConfig();
+  const qualifyingSubtotal = Math.max(0, Number(subtotal) || 0);
+  const charged = config.enabled && qualifyingSubtotal < config.freeShippingThreshold;
+
+  return {
+    fee: charged ? config.fee : 0,
+    threshold: config.freeShippingThreshold,
+    free: !charged
+  };
+}
+
+function formatShippingText(shipping) {
+  return shipping.fee > 0 ? `₹${shipping.fee}` : 'Free';
 }
 
 function generateOrderId() {
@@ -558,6 +588,8 @@ function renderCartPage() {
   const bundleDiscountEl = document.getElementById('bundleDiscountAmount');
   const bundleDiscountRow = document.getElementById('bundleDiscountRow');
   const totalEl = document.getElementById('totalAmount') || document.getElementById('cartTotal') || document.getElementById('cartTotalAmount');
+  const shippingEl = document.getElementById('shippingAmount');
+  const shippingNoteEl = document.getElementById('shippingThresholdNote');
 
   if (!container) return;
 
@@ -577,6 +609,8 @@ function renderCartPage() {
     if (bundleDiscountEl) bundleDiscountEl.textContent = '₹0';
     if (bundleDiscountRow) bundleDiscountRow.style.display = 'none';
     if (totalEl) totalEl.textContent = '₹0';
+    if (shippingEl) shippingEl.textContent = '₹0';
+    if (shippingNoteEl) shippingNoteEl.textContent = '';
     // disable checkout button if present
     const checkoutBtn = document.getElementById('checkoutBtn');
     if (checkoutBtn) checkoutBtn.disabled = true;
@@ -617,6 +651,9 @@ function renderCartPage() {
   const pricingSummary = calculateBundlePricingSummary();
   const subtotal = Math.round(pricingSummary.subtotalAfterBundles);
   const { discount, total } = applyCouponToSubtotal(subtotal);
+  const shipping = calculateShipping(total);
+  const finalTotal = total + shipping.fee;
+  const shippingConfig = getShippingConfig();
 
   if (subtotalEl) subtotalEl.textContent = `₹${pricingSummary.regularSubtotal.toFixed(0)}`;
   if (bundleDiscountEl) bundleDiscountEl.textContent = formatAdjustmentText(pricingSummary.bundleSavings);
@@ -624,7 +661,18 @@ function renderCartPage() {
     bundleDiscountRow.style.display = pricingSummary.bundleSavings !== 0 ? 'flex' : 'none';
     bundleDiscountRow.title = pricingSummary.appliedBundles.map(bundle => bundle.label).join(', ');
   }
-  if (totalEl) totalEl.textContent = `₹${total.toFixed(0)}`;
+  if (shippingEl) shippingEl.textContent = formatShippingText(shipping);
+  if (shippingNoteEl) {
+    if (!shippingConfig.enabled || shippingConfig.freeShippingThreshold <= 0) {
+      shippingNoteEl.textContent = '';
+    } else if (shipping.free) {
+      shippingNoteEl.textContent = `Free delivery on orders of ₹${shipping.threshold} or more`;
+    } else {
+      const remaining = Math.max(0, shipping.threshold - total);
+      shippingNoteEl.textContent = `Add ₹${remaining} more for free delivery`;
+    }
+  }
+  if (totalEl) totalEl.textContent = `₹${finalTotal.toFixed(0)}`;
 
   const discountEl = document.getElementById('discountAmount');
   if (discountEl) discountEl.textContent = `₹${discount.toFixed(0)}`;
@@ -662,13 +710,29 @@ async function checkoutWhatsApp() {
   const pincodeEl = document.getElementById('pincodeInput');
   const stateEl = document.getElementById('stateInput');
   const customerPhoneEl = document.getElementById('customerPhoneInput');
+  const firstNameEl = document.getElementById('firstNameInput');
+  const lastNameEl = document.getElementById('lastNameInput');
 
+  const firstName = firstNameEl ? (firstNameEl.value || '').trim() : '';
+  const lastName = lastNameEl ? (lastNameEl.value || '').trim() : '';
   const addressLine1 = addressLine1El ? (addressLine1El.value || '').trim() : '';
   const addressLine2 = addressLine2El ? (addressLine2El.value || '').trim() : '';
   const city = cityEl ? (cityEl.value || '').trim() : '';
   const pincode = pincodeEl ? (pincodeEl.value || '').trim() : '';
   const state = stateEl ? (stateEl.value || '').trim() : '';
   const customerPhone = normalizePhoneNumber(customerPhoneEl ? customerPhoneEl.value : '');
+
+  if (!firstName) {
+    alert('Please enter your First name.');
+    firstNameEl?.focus();
+    return;
+  }
+
+  if (!lastName) {
+    alert('Please enter your Last name.');
+    lastNameEl?.focus();
+    return;
+  }
 
   if (!/^[6-9]\d{9}$/.test(customerPhone)) {
     alert('Please enter a valid 10-digit mobile number.');
@@ -713,8 +777,10 @@ async function checkoutWhatsApp() {
   const phoneNumber = getSiteConfig().whatsappNumber || WHATSAPP_NUMBER;
 
   let message = `🛒 *New Order from Vardan Naturals Website*\n\n`;
-  message += `Customer Phone: ${customerPhone}\n\n`;
-  message += `Delivery Address:\n${address}\n\n`;
+  message += `*Customer Details*\n`;
+  message += `Name: ${firstName} ${lastName}\n`;
+  message += `Phone: ${customerPhone}\n`;
+  message += `Address:\n${address}\n\n`;
 
   cart.forEach((item, index) => {
     const numericPrice = getCartItemUnitPrice(item);
@@ -734,6 +800,8 @@ async function checkoutWhatsApp() {
   const pricingSummary = calculateBundlePricingSummary();
   const roundedSubtotal = Math.round(pricingSummary.subtotalAfterBundles);
   const { discount, total: finalTotal } = applyCouponToSubtotal(roundedSubtotal);
+  const shipping = calculateShipping(finalTotal);
+  const orderTotal = finalTotal + shipping.fee;
   const orderId = generateOrderId();
   const orderItems = buildOrderItems();
   const orderPayload = {
@@ -741,6 +809,8 @@ async function checkoutWhatsApp() {
     status: 'WhatsApp checkout started',
     createdAt: new Date().toISOString(),
     source: 'website',
+    customerFirstName: firstName,
+    customerLastName: lastName,
     customerPhone,
     items: orderItems,
     regularSubtotal: pricingSummary.regularSubtotal,
@@ -748,7 +818,9 @@ async function checkoutWhatsApp() {
     bundleOffers: pricingSummary.appliedBundles,
     subtotal: roundedSubtotal,
     discount,
-    total: Math.round(finalTotal),
+    shippingFee: shipping.fee,
+    shippingThreshold: shipping.threshold,
+    total: Math.round(orderTotal),
     couponCode: appliedCoupon?.code || '',
     address: {
       line1: addressLine1,
@@ -774,7 +846,8 @@ async function checkoutWhatsApp() {
   if (appliedCoupon && discount > 0) {
     message += `Coupon (${appliedCoupon.code}): -₹${discount.toFixed(0)}\n`;
   }
-  message += `*Total Amount: ₹${finalTotal.toFixed(0)}*\n\n`;
+  message += `Shipping: ${formatShippingText(shipping)}\n`;
+  message += `*Total Amount: ₹${orderTotal.toFixed(0)}*\n\n`;
   message += `Please confirm availability and payment details. Thank you! 🙏`;
 
   const whatsappURL = `https://wa.me/${phoneNumber}?text=${encodeURIComponent(message)}`;
@@ -1022,6 +1095,8 @@ window.cartDebug = {
   viewCart: () => console.table(cart),
   syncPrices: syncCartPrices,
   calculateBundlePricingSummary,
+  calculateShipping,
+  getShippingConfig,
   clearCart,
   getCart: () => cart,
   saveCart

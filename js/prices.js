@@ -26,6 +26,10 @@ const PRODUCT_PRICES = {
   "250ml": 299
 },
 
+"Butter Bloom": {
+  "60g": 499
+},
+
   // ========================================
 // CURATED RITUALS
 // ========================================
@@ -96,19 +100,6 @@ const PRODUCT_PRICES = {
     },
 
     // ========================================
-    // BODY & HAND WASH
-    // ========================================
-    "Body Wash": {
-      "default": 0
-    },
-    "Hand Wash Variant 1": {
-      "default": 0
-    },
-    "Hand Wash Variant 2": {
-      "default": 0
-    },
-
-    // ========================================
     // BODY WELLNESS OILS
     // ========================================
     "Mahanarayana Tailam": {
@@ -155,6 +146,12 @@ const PRODUCT_PRICES = {
     "Aloe Vera Gel": {
       "50g": 249
     },
+    "Suvarna Glow": {
+      "35ml": 799
+    },
+    "Citrus Blast Face Wash": {
+      "100ml": 499
+    },
 
     // ========================================
     // HERBAL TEA
@@ -198,6 +195,9 @@ const PRODUCT_PRICES = {
     "Green Apple Bliss Balm": {
       "15g": 249
     },
+    "Chocolate Lip Balm": {
+      "15g": 249
+    },
     "Citrus Bliss Wardrobe Sachet": {
       "100g": 349
     },
@@ -220,7 +220,7 @@ const PRODUCT_PRICES = {
     "Sudhiram Prema": {
       "default": 499
     },
-    "Sudhiram Vani": {
+    "Sudhiram Vaani": {
       "default": 499
     },
     "Sudhiram Dhrishti": {
@@ -229,14 +229,8 @@ const PRODUCT_PRICES = {
     "Sudhiram Shanti": {
       "default": 499
     },
-    "Solid Perfume Variant 1": {
-      "default": 0
-    },
-    "Solid Perfume Variant 2": {
-      "default": 0
-    },
     "Complete 7 Chakra Roll-On Set": {
-      "default": 0
+      "default": 3493
     },
 
     // ========================================
@@ -311,7 +305,7 @@ const COUPONS = {
     value: 15,
     expiry: '2026-07-07',
     start: '2026-06-06',
-    active: true,
+    active: false,
     description: '15% off on your order'
   },
   SUPERWOMAN15: {
@@ -319,7 +313,7 @@ const COUPONS = {
     value: 15,
     start: '2026-04-01',
     expiry: '2026-12-31',
-    active: true,
+    active: false,
     description: '15% off on your order on account of International Women\'s Day'
   },
   SHUBH10: {
@@ -327,8 +321,15 @@ const COUPONS = {
     value: 10,
     start: '2026-10-11',
     expiry: '2026-10-21',
-    active: true,
+    active: false,
     description: '10% off on your order for Navratri'
+  },
+  VNFF10: {
+    type: 'percent',
+    value: 10,
+    expiry: '2029-12-31',
+    active: true,
+    description: '10% off for friends and family'
   }
 };
 

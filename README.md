@@ -57,6 +57,20 @@ To change an offer such as `Buy any 5 soaps for ₹699`:
 
 The cart applies full bundles repeatedly. For example, 5 matching products use the bundle price, 6 matching products use one bundle plus the normal price for the 6th item, and 10 matching products use two bundles.
 
+## Shipping Configuration
+
+Shipping is configured in `js/site-config.js`:
+
+```js
+shipping: {
+  enabled: true,
+  fee: 99,
+  freeShippingThreshold: 799
+}
+```
+
+Orders below the threshold are charged the configured fee. Orders at or above the threshold receive free shipping. The fee is included in the cart total, WhatsApp checkout message, and Google Sheets order record.
+
 ## Google Sheets Order Logging
 
 Checkout still opens WhatsApp, but it can also send the same order details to a Google Sheet.
@@ -240,13 +254,17 @@ Example:
 
 ## 📱 Product Categories
 
-1. **Body Wellness Oils** - Ayurvedic massage oils and potli
-2. **Hair Care Excellence** - Hair oils for nourishment and dandruff control
-3. **Radiant Skin Care** - Face oils, moisturizers, face washes, gels
-4. **Artisan Soaps Collection** - Organic handmade soaps
-5. **Luxurious Bath Salts** - Himalayan and Epsom salt blends
-6. **Wellness Roll-Ons & Specialty Care** - Portable wellness solutions
-8. **Premium Herbal Tea Collection** - Caffeine-free herbal teas
+1. **Curated Combos** - Self-care bundles and gifting rituals
+2. **Sudhiram Collection** - Chakra-inspired aromatic roll-ons
+3. **Bath & Body Rituals** - Body wash, hand wash and body-care placeholders
+4. **Body Wellness Oils** - Ayurvedic massage oils
+5. **Hair Care Excellence** - Hair oils for nourishment and dandruff control
+6. **Face & Skin Care** - Face oils, serums, scrubs, cleansers, gels and moisturisers
+7. **Artisan Soaps Collection** - Organic handmade soaps
+8. **Luxurious Bath Salts** - Himalayan and Epsom salt blends
+9. **Everyday Wellness Care** - Roll-ons, balms, lip care, foot care and sachets
+10. **Premium Herbal Tea Collection** - Caffeine-free herbal teas
+11. **Wellness Tools** - Kansa tools and massage potli
 
 ## 💰 Pricing
 
