@@ -84,6 +84,12 @@ Setup:
 - Set access to `Anyone`
 - Paste the Web App URL into `orderSheetWebAppUrl` in `js/site-config.js`
 
+### Shipping label PDFs
+
+The webhook generates both an A4 shipping-label PDF and a 4x6-inch label PDF after each order is appended. Before redeploying the Apps Script, update `LABEL_EMAIL_TO`, `SENDER_NAME`, and `SENDER_ADDRESS` near the top of `google-sheets-order-webhook.js`. Both PDFs are saved in Google Drive, attached to the email, and their Drive URLs and status are written back to the order row. The first deployment will ask for permissions to use Google Drive and Gmail.
+
+To approve permissions safely, select `authorizeLabelServices` in the Apps Script function dropdown and click **Run** once. Review the requested permissions, choose **Advanced** if Google shows an unverified-app warning, click **Go to project**, and then click **Allow**. This check does not create an order, PDF, or email.
+
 Each checkout generates an order ID like `VN-20260509-143512-ABCD`. The order ID is included in the WhatsApp message and in the Google Sheet payload.
 
 ## Mobile App Icon

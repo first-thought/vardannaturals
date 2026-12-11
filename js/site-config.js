@@ -6,7 +6,7 @@ window.VARDAN_SITE = {
   instagramUrl: 'https://instagram.com/vardannaturals',
   contactEmail: 'vardannaturals@gmail.com',
   guideHref: 'guides.html',
-  whatsappNumber: '918279823226',
+  whatsappNumber: '918077775729',
   shipping: {
     enabled: true,
     fee: 99,
